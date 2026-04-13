@@ -282,4 +282,4 @@ python generate.py \
 
 ## :page_facing_up: License
 
-This project is licensed under the [MIT](LICENSE) © Shengmin Piao & Jieun Lee
+This project is licensed under the [MIT](LICENSE) © Shengmin Piao

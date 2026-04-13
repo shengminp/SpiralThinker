@@ -1,6 +1,6 @@
-# LitE-SQL
-Official code for "**LitE-SQL: A Lightweight and Efficient Text-to-SQL Framework with Vector-based Schema Linking and Execution-Guided Self-Correction**"
-![Method-Inference-final](https://github.com/user-attachments/assets/16d9c03d-926d-40d3-aa98-0e7bb4a337f0)
+# SpiralThinker
+Official code for "**SpiralThinker: Latent Reasoning through an Iterative Process with Text–Latent Interleaving**"
+<img width="1434" height="739" alt="image" src="https://github.com/user-attachments/assets/345beebb-7911-4b62-acf2-891220c97f6c" />
 
 🔥 **Our paper has been accepted to Findings of ACL 2026.**
 

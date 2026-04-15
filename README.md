@@ -42,9 +42,7 @@ After installation, your project directory structure should look like this:
     ├── results                                     # Saves generated results during inference
     ├── scripts
     │   ├── finetune.py                             # Handles SpiralThinker training
-    │   ├── generate.py                             # Handles data generation
-    │   ├── run_finetune.sh                         # Script for training
-    │   └── run_generate.sh                         # Script for data generation
+    │   └──  generate.py                            # Handles data generation
     ├── src
     │   ├── __init__.py                             # Handles SpiralThinker training
     │   ├── config.py                               # The configuration for training and generation

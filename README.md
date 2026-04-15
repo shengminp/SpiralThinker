@@ -68,67 +68,75 @@ After installation, your project directory structure should look like this:
 ### :dart: Train SpiralThinker
 **Phase-1: Explicit Reasoning**
 
-In this phase, a T5 model is fine-tuned using a three-stage process. Run the following command:
+In this phase, the model is fine-tuned under explicit reaosning setup. Run the following command:
 ```
 python finetune.py \
     --base_model $model_name \
     --data_name $data_name \
-    --training_type sft \
-    --stage_type $stage_type \
     --per_gpu_batch_size $batch_size \
-    --num_train_epochs $num_epochs \
+    --num_train_epochs $num_epoch \
+    --lora_r $lora_r \
     --learning_rate $lr \
-    --interval $interval
+    --tuning_type 'text'
 ```
-- **$model_name:** Model name from Huggingface ```(google-t5/t5-small, google-t5/t5-base, google-t5/t5-large, google-t5/t5-3b, google-t5/t5-11b)```.
-- **$data_name:** Dataset name ```(csqa, obqa, strategyqa)```.
-- **$stage_type:** Training stage ```(summarize, recall_summarize, analyze_summarize, recall_analyze_summarize)```.
-- **$interval:** Interval value between stages.
+- **$model_name:** Model name from Huggingface ```(meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct)```.
+- **$data_name:** Dataset name ```(gsm8k_aug, prosqa, strategyqa)```.
 
 **Phase-2: Implicit Reasoning**
 
-In this phase, we refine the reasoning through self-generated data using DPO. Run:
+In this phase, the model is fine-tuned under implicit reaosning setup. Run the following command:
 ```
-python dpo.py \
-    --base_model $base_model \
-    --ref_model $ref_model \
+python finetune.py \
+    --base_model $model_name \
     --data_name $data_name \
-    --training_type dpo \
-    --stage_type $stage_type \
-    --dpo_iter $dpo_iter \
-    --per_gpu_batch_size $per_gpu_batch_size \
-    --learning_rate $learning_rate
+    --per_gpu_batch_size $batch_size \
+    --num_train_epochs $num_epoch \
+    --lora_r $lora_r \
+    --learning_rate $lr \
+    --tuning_type 'latent' \
+    --num_latent $num_latent \
+    --num_iter $num_iter \
+    --use_distill \
+    --iter_type $iter_type \
+    --distill_type $distill_type \
+    --weight_type $weight_type \
+    --checkpoint_name $text_checkpoint_dir
 ```
-- **$base_name:** Model name ```(google-t5/t5-small, google-t5/t5-base, google-t5/t5-large, google-t5/t5-3b, google-t5/t5-11b)```.
-- **$ref_model:** Path to the reference model checkpoint.
-- **$data_name:** Dataset name ```(csqa, obqa, strategyqa)```.
-- **$stage_type:** Training stage ```(recall, analyze, recall_analyze)```.
-- **$dpo_iter:** Current iteration timestamp.
-
-For iterative DPO, use the ```run_dpo.sh``` script.
+- **$model_name:** Model name from Huggingface ```(meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct)```.
+- **$data_name:** Dataset name ```(gsm8k_aug, prosqa, strategyqa)```.
+- **$num_latent:** The number of latent tokens.
+- **$num_iter:** The number of iterations for a single latent step.
+- **$iter_type:** The method of running iterations ```(sequential, parallel)```.
+- **$distill_type:** The part to be distilled ```(every, last)```.
+- **$weight_type:** The weighting scheme applied to latent step ```(softmax, uniform)```.
 
 ### :hourglass_flowing_sand: Inference
-Use the following command to generate inferences:
+Use the following command to generate inferences in latent model:
 ```
 python generate.py \
     --base_model $base_model \
     --data_name $data_name \
-    --training_type $type_name \
-    --stage_type $stage_type \
-    --dpo_iter $dpo_iter \
-    --checkpoint_dir $checkpoint_path\
+    --tuning_type 'latent' \
+    --num_latent $num_latent \
+    --num_iter $num_iter \
+    --use_distill \
+    --iter_type $iter_type \
+    --distill_type $distill_type \
+    --weight_type $weight_type \
     --per_gpu_batch_size $batch_size \
+    --with_prompt $with_prompt \
     --generation_type $generation_type \
-    --generation_file $generation_file \
     --generation_times $generation_times
 ```
-- **$base_name:** Model name ```(google-t5/t5-small, google-t5/t5-base, google-t5/t5-large, google-t5/t5-3b, google-t5/t5-11b)```.
-- **$data_name:** Dataset name ```(csqa, obqa, strategyqa)```.
-- **$training_type:** Phase type ```(sft, dpo)```.
-- **$stage_type:** Inference stage ```(recall, analyze, summarize, recall_summarize, analyze_summarize, recall_analyze, recall_analyze_summarize)```.
-- **$dpo_iter:** Iteration timestamp.
+- **$model_name:** Model name from Huggingface ```(meta-llama/Llama-3.2-1B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct)```.
+- **$data_name:** Dataset name ```(gsm8k_aug, prosqa, strategyqa)```.
+- **$num_latent:** The number of latent tokens.
+- **$num_iter:** The number of iterations for a single latent step.
+- **$iter_type:** The method of running iterations ```(sequential, parallel)```.
+- **$distill_type:** The part to be distilled ```(every, last)```.
+- **$weight_type:** The weighting scheme applied to latent step ```(softmax, uniform)```.
+- **with_prompt:** If use external prompt ```(true, false)```.
 - **$generation_type:** Generation type ```(greedy, random)```.
-- **$generation_file:** File type ```(test, dpo)```.
 - **$generation_times:** Number of generation attempts.
 
 ## :page_facing_up: License

@@ -8,7 +8,7 @@ Official code for "**SpiralThinker: Latent Reasoning through an Iterative Proces
 
 - :hammer_and_wrench: [Getting Started](#hammer_and_wrench-getting-started)
 - :rocket: [Running SpiralThinker](#rocket-running-spiralthinker)
-  - :memo: [Prompt Engineering](#memo-prompt-engineering)
+  - :memo: [Data Preprocessing](#memo-data-preprocessing)
   - :dart: [Train SpiralThinker](#dart-train-spiralthinker)
   - :hourglass_flowing_sand: [Inference](#hourglass_flowing_sand-inference)
 - :page_facing_up: [License](#page_facing_up-license)

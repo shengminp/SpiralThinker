@@ -28,8 +28,15 @@ After installation, your project directory structure should look like this:
     .
     ├── datasets
     │   ├── gsm8k_aug
+    |   |    ├── text
+    |   |    └── latent
     │   ├── prosqa
+    |   |    ├── text
+    |   |    └── latent
     │   |── strategyqa
+    |   |    ├── prompt.json
+    |   |    ├── text
+    |   |    └── latent
     │   └── data_preprocess.ipynb                   # Handles data preprocess
     ├── models                                      # Stores model checkpoints
     ├── results                                     # Saves generated results during inference

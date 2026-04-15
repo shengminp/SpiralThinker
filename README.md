@@ -28,15 +28,8 @@ After installation, your project directory structure should look like this:
     .
     ├── datasets
     │   ├── gsm8k_aug
-    |   │   ├── final                               # Dataset for training SpiralThinker
-    |   │   ├── original                            # Original dataset  
-    │   |   └── prompt                              # Designed prompt for prompt engineering
     │   ├── prosqa
-    |   │   ...
-    │   |   └── same as aboe
     │   |── strategyqa
-    |   │   ...
-    │   |   └── same as above
     │   └── data_preprocess.ipynb                   # Handles data preprocess
     ├── models                                      # Stores model checkpoints
     ├── results                                     # Saves generated results during inference
@@ -60,7 +53,10 @@ After installation, your project directory structure should look like this:
 
 ### :memo: Data Preprocessing
 1. Download the dataset from its official site and place it under ```./datasets/DATASET/```.
-2. Run ```./datasets/data_preprocess.ipynb``` to prepare dataset.
+   - gsm8k_aug: https://github.com/da03/implicit_chain_of_thought/tree/main/data/gsm8k
+   - prosqa: https://github.com/facebookresearch/coconut/tree/main/data
+   - strategyqa: https://github.com/eladsegal/strategyqa/tree/main/data/strategyqa
+3. Run ```./datasets/data_preprocess.ipynb``` to prepare dataset.
    
 ### :dart: Train SpiralThinker
 **Phase-1: Explicit Reasoning**

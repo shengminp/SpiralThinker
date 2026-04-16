@@ -20,7 +20,7 @@ To set up the environment, use the following commands:
 ```
 git clone https://github.com/shengminp/SpiralThinker.git
 cd SpiralThinker
-conda env create -f environment.yml
+conda env create -f environment.yaml
 ```
 
 After installation, your project directory structure should look like this:
